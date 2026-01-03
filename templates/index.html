@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoteNow — Voting Poll Application</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  
+  <!-- Chart.js - ADDED THIS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>VoteNow</h1>
+    <nav>
+      <button id="nav-create">Create Poll</button>
+      <button id="nav-polls">Voting Polls</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="create-section" class="card hidden">
+      <h2>Create New Poll</h2>
+      <label>Poll Question</label>
+      <input id="question" type="text" placeholder="Favourite color?" />
+
+      <div id="options">
+        <div class="option-row">
+          <input type="text" value="Yellow" />
+          <button class="del">✕</button>
+        </div>
+        <div class="option-row">
+          <input type="text" value="Red" />
+          <button class="del">✕</button>
+        </div>
+        <div class="option-row">
+          <input type="text" value="Green" />
+          <button class="del">✕</button>
+        </div>
+      </div>
+
+      <button id="add-option">+ Add Option</button>
+
+      <div class="row">
+        <label>Visibility</label>
+        <select id="visibility">
+          <option value="public">Public</option>
+          <option value="private">Private</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Expires At (Optional)</label>
+        <input id="expires" type="datetime-local" />
+      </div>
+
+      <div class="actions">
+        <button id="create-poll">Create Poll</button>
+        <button id="cancel" type="button">Cancel</button>
+      </div>
+    </section>
+
+    <section id="polls-section" class="card">
+      <h2>Voting Polls</h2>
+      <div id="polls-list" class="grid"></div>
+      <p id="empty-state" class="muted">
+        No polls yet — create your first poll to get started!
+      </p>
+    </section>
+
+    <section id="results-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3 id="result-question"></h3>
+        <canvas id="barChart"></canvas>
+        <canvas id="pieChart" class="mt"></canvas>
+        <button id="close-modal">Close</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- App JS -->
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
